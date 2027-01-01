@@ -161,6 +161,7 @@ pub struct UiState<'w> {
     pub market: ResMut<'w, crate::market::ui::MarketUi>,
     /// Objects › Scenes (crate::scenes)
     pub scenes: ResMut<'w, crate::scenes::Scenes>,
+    pub reconstruction: ResMut<'w, crate::reconstruction::Workspace>,
     /// Nature › Fields (crate::fields)
     pub fields: ResMut<'w, crate::fields::Fields>,
     pub field_tool: ResMut<'w, crate::fields::ui::FieldTool>,
@@ -309,6 +310,7 @@ pub(crate) fn editor_ui(
     }
     crate::market::ui::windows(&ctx, &mut s, &mut out);
     crate::scenes::ui::windows(&ctx, &mut s);
+    crate::reconstruction::window(&ctx, &mut s);
     if s.ed.show_help {
         help_window(&ctx, &mut s);
     }

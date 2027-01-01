@@ -33,6 +33,9 @@ use crate::objects::{Library, ObjectStore, PlacedObject};
 const VERSION: u64 = 7;
 /// Meshes with fewer triangles keep their single level.
 const MIN_TRIS: usize = 3000;
+// Normalized procedural imports are inexpensive individually but repeated
+// tree crowns and boulders still benefit from the shared simplification cache.
+const RECONSTRUCTION_MIN_TRIS: usize = 256;
 /// A level shows from `PX_K` × its error (m) on: about 1.3 px on a 2000 px tall 60° view.
 const PX_K: f32 = 1500.0;
 /// A level must drop at least this share of the previous level's triangles to be kept.
@@ -64,8 +67,8 @@ enum State {
 pub struct ModelLods {
     sets: HashMap<AssetId<Mesh>, State>,
     /// mesh entities of placed models waiting for their mesh's levels: (entity, mesh, model size,
-    /// placed scale)
-    waiting: Vec<(Entity, Handle<Mesh>, f32, f32)>,
+    /// placed scale, minimum triangle count)
+    waiting: Vec<(Entity, Handle<Mesh>, f32, f32, usize)>,
     /// triangles per mesh (sources and levels), for stats
     tris: HashMap<AssetId<Mesh>, usize>,
 }
@@ -95,9 +98,20 @@ pub fn on_scene_ready(
         return;
     }
     let size = (e.radius / 0.55).max(e.height).max(0.05);
+    let reconstructed = p.asset.starts_with("reconstruction/");
+    let min_tris = if reconstructed {
+        RECONSTRUCTION_MIN_TRIS
+    } else {
+        MIN_TRIS
+    };
+    let scale = if reconstructed {
+        p.scale3().max_element()
+    } else {
+        p.scale
+    };
     for c in children.iter_descendants(root) {
         if let Ok(m) = meshes.get(c) {
-            lods.waiting.push((c, m.0.clone(), size, p.scale));
+            lods.waiting.push((c, m.0.clone(), size, scale, min_tris));
         }
     }
 }
@@ -144,13 +158,13 @@ pub fn update(
     }
     // waiting entities
     let waiting = std::mem::take(&mut lods.waiting);
-    for (e, h, size, scale) in waiting {
+    for (e, h, size, scale, min_tris) in waiting {
         let Ok((parent, tf, mat)) = info.get(e) else {
             continue;
         };
         match lods.sets.get(&h.id()) {
             None => {
-                let Some(src) = meshes.get(&h).and_then(Source::of) else {
+                let Some(src) = meshes.get(&h).and_then(|m| Source::of(m, min_tris)) else {
                     lods.sets.insert(h.id(), State::Ready(Arc::new(vec![])));
                     continue;
                 };
@@ -162,9 +176,9 @@ pub fn update(
                         AsyncComputeTaskPool::get().spawn(async move { build(src, size, key) }),
                     ),
                 );
-                lods.waiting.push((e, h, size, scale));
+                lods.waiting.push((e, h, size, scale, min_tris));
             }
-            Some(State::Building(_)) => lods.waiting.push((e, h, size, scale)),
+            Some(State::Building(_)) => lods.waiting.push((e, h, size, scale, min_tris)),
             Some(State::Ready(levels)) => {
                 if levels.is_empty() {
                     continue;
@@ -212,7 +226,7 @@ struct Source {
 }
 
 impl Source {
-    fn of(m: &Mesh) -> Option<Source> {
+    fn of(m: &Mesh, min_tris: usize) -> Option<Source> {
         if m.primitive_topology() != PrimitiveTopology::TriangleList || m.has_morph_targets() {
             return None;
         }
@@ -242,7 +256,7 @@ impl Source {
             None => (0..n).collect(),
         };
         let tris: Vec<[u32; 3]> = idx.chunks_exact(3).map(|t| [t[0], t[1], t[2]]).collect();
-        (tris.len() >= MIN_TRIS).then_some(Source { attrs, tris })
+        (tris.len() >= min_tris).then_some(Source { attrs, tris })
     }
 
     fn positions(&self) -> &[[f32; 3]] {

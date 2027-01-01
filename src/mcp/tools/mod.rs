@@ -59,6 +59,7 @@ pub(super) const READ_ONLY: &[&str] = &[
     "market_listings",
     "market_view",
     "scenes_list",
+    "reconstruction_status",
     "fields_list",
     "zones_list",
     "get_log",

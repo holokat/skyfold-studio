@@ -26,6 +26,10 @@ fn take_place_tool(s: &mut UiState) {
 
 /// The left panel's Scenes view.
 pub fn browser(ui: &mut egui::Ui, s: &mut UiState) {
+    if crate::ui::widgets::wide_button(ui, "Scene reconstruction").clicked() {
+        s.reconstruction.open = true;
+    }
+    ui.add_space(8.0);
     if !s.scenes.loaded {
         s.scenes.reload();
     }

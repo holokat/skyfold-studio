@@ -25,6 +25,7 @@ fn registry() -> Vec<McpTool> {
     crate::asset_rules::mcp(&mut app);
     crate::market::mcp::register(&mut app);
     crate::scenes::mcp::register(&mut app);
+    crate::reconstruction::register(&mut app);
     crate::fields::mcp::register(&mut app);
     crate::characters::mcp::register(&mut app);
     crate::celestial::mcp::register(&mut app);
