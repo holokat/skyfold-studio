@@ -66,6 +66,7 @@ mod refmap;
 mod render_scale;
 mod roads;
 mod scale;
+mod reconstruction;
 mod scenes;
 mod setpieces;
 mod setup;
@@ -249,6 +250,7 @@ fn main() {
         .add_plugins((celestial::CelestialPlugin, world_kind::WorldKindPlugin))
         .add_plugins(towns::TownsPlugin)
         .add_plugins(scenes::ScenesPlugin)
+        .add_plugins(reconstruction::ReconstructionPlugin)
         .add_plugins(fields::FieldsPlugin)
         .add_plugins((market::MarketPlugin, content::ContentPlugin))
         .add_plugins(asset_rules::AssetRulesPlugin)

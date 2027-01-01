@@ -1,0 +1,112 @@
+{
+  "frames": 9,
+  "camera_x_mae_m": 0.002031840000000002,
+  "camera_x_max_error_m": 0.005113639999999975,
+  "observation": {
+    "matches": [
+      {
+        "reference": "building",
+        "predicted": "building",
+        "x_error_m": 0.0026308999999999916,
+        "depth_error_m": 0.024628999999999124,
+        "width_error_m": 0.010890999999999984,
+        "height_error_m": 0.003960200000000302,
+        "mean_box_iou": 0.9972594920571751
+      },
+      {
+        "reference": "tree",
+        "predicted": "tree",
+        "x_error_m": 0.003981899999999872,
+        "depth_error_m": 0.011204000000001102,
+        "width_error_m": 0.00037039999999999296,
+        "height_error_m": 0.0025927000000001144,
+        "mean_box_iou": 0.9964185305071793
+      },
+      {
+        "reference": "box",
+        "predicted": "box",
+        "x_error_m": 0.014444300000000077,
+        "depth_error_m": 0.035995000000001554,
+        "width_error_m": 0.002222199999999841,
+        "height_error_m": 0.003703800000000035,
+        "mean_box_iou": 0.990456626744593
+      },
+      {
+        "reference": "rock",
+        "predicted": "rock",
+        "x_error_m": 0.0009251999999997373,
+        "depth_error_m": 0.0021780000000006794,
+        "width_error_m": 0.003030199999999983,
+        "height_error_m": 0.005454600000000087,
+        "mean_box_iou": 0.9884968702417474
+      }
+    ],
+    "missed": 0,
+    "extra": 0,
+    "precision_at_0.5": 1.0,
+    "recall_at_0.5": 1.0,
+    "correct_kind_per_reference": 1.0,
+    "matched_mean_box_iou": 0.9931578798876737,
+    "matched_x_mae_m": 0.005495574999999919,
+    "matched_depth_mae_m": 0.018501500000000615,
+    "matched_width_mae_m": 0.00412844999999995,
+    "matched_height_mae_m": 0.003927825000000135
+  },
+  "plan": {
+    "matches": [
+      {
+        "reference": "building",
+        "predicted": "building",
+        "x_error_m": 0.0026308999999999916,
+        "depth_error_m": 0.024628999999999124,
+        "width_error_m": 0.010890999999999984,
+        "height_error_m": 0.003960200000000302,
+        "mean_box_iou": 0.9972594920571751
+      },
+      {
+        "reference": "tree",
+        "predicted": "tree",
+        "x_error_m": 0.003981899999999872,
+        "depth_error_m": 0.011204000000001102,
+        "width_error_m": 0.00037039999999999296,
+        "height_error_m": 0.0025927000000001144,
+        "mean_box_iou": 0.9964185305071793
+      },
+      {
+        "reference": "box",
+        "predicted": "box",
+        "x_error_m": 0.014444300000000077,
+        "depth_error_m": 0.035995000000001554,
+        "width_error_m": 0.002222199999999841,
+        "height_error_m": 0.003703800000000035,
+        "mean_box_iou": 0.990456626744593
+      },
+      {
+        "reference": "rock",
+        "predicted": "rock",
+        "x_error_m": 0.0009251999999997373,
+        "depth_error_m": 0.0021780000000006794,
+        "width_error_m": 0.003030199999999983,
+        "height_error_m": 0.005454600000000087,
+        "mean_box_iou": 0.9884968702417474
+      }
+    ],
+    "missed": 0,
+    "extra": 0,
+    "precision_at_0.5": 1.0,
+    "recall_at_0.5": 1.0,
+    "correct_kind_per_reference": 1.0,
+    "matched_mean_box_iou": 0.9931578798876737,
+    "matched_x_mae_m": 0.005495574999999919,
+    "matched_depth_mae_m": 0.018501500000000615,
+    "matched_width_mae_m": 0.00412844999999995,
+    "matched_height_mae_m": 0.003927825000000135
+  },
+  "screenshot": {
+    "frame": 0,
+    "width": 800,
+    "height": 450,
+    "rgb_mae_0_255": 27.97995277777778,
+    "psnr_db": 16.841738621488567
+  }
+}

@@ -28,3 +28,7 @@ __pycache__/
 /tools/flora/
 /tools/dungeon_sheets/
 /tools/fish_models/
+
+# Private footage, derived geometry and reconstruction checkpoints
+/reconstructions/
+/assets/reconstruction/
